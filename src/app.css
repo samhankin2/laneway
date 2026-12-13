@@ -1,0 +1,368 @@
+/*
+ * Laneway — the "Original" design from the mock-up: warm paper, laneway-green
+ * accent, Space Grotesk headings over Inter. Category chips carry colour:
+ * food terracotta, activities green, events blue, our own plans ochre.
+ */
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+
+:root {
+  color-scheme: light;
+  --paper: #f6f3ee;
+  --card: #ffffff;
+  --ink: #1c1b19;
+  --muted: #5e5a54;
+  --faint: #6f6a63;
+  --line: #e4ded5;
+  --line-2: #d9d2c7;
+  --line-3: #cfc6b8;
+  --sunk: #ece7df;
+  --accent: #0f5c4a;
+  --accent-2: #2b7462;
+  --accent-soft: #dcede6;
+  --on-accent-soft: #d3e9e0;
+  --free: #f3ebd2;
+  --free-line: #e6d9b0;
+  --deal: #fde7b0;
+  --deal-ink: #7a4a00;
+  --idea: #ece6f5;
+  --idea-ink: #553a87;
+  --star: #c98a12;
+  --danger: #a3271c;
+  --focus: #2f5fd0;
+
+  --food-bg: #f7e1d6;
+  --food-fg: #8a3a17;
+  --activity-bg: #dcede6;
+  --activity-fg: #0f5c4a;
+  --event-bg: #dde6f6;
+  --event-fg: #2a4f94;
+  --plan-bg: #efe6cc;
+  --plan-fg: #6b5410;
+
+  --sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --display: 'Space Grotesk Variable', 'Space Grotesk', var(--sans);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 18px;
+}
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+a {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 13px;
+}
+.tiny {
+  font-size: 12px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Chips: category, deal, "Claude's idea" */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip.food {
+  background: var(--food-bg);
+  color: var(--food-fg);
+}
+.chip.activity {
+  background: var(--activity-bg);
+  color: var(--activity-fg);
+}
+.chip.event {
+  background: var(--event-bg);
+  color: var(--event-fg);
+}
+.chip.plan {
+  background: var(--plan-bg);
+  color: var(--plan-fg);
+}
+.chip.deal {
+  background: var(--deal);
+  color: var(--deal-ink);
+  font-weight: 700;
+}
+.chip.idea {
+  background: var(--idea);
+  color: var(--idea-ink);
+  font-size: 11px;
+}
+.chip.near {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.chip.out {
+  background: var(--food-bg);
+  color: var(--food-fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* A white card that is a button (list rows, tiles) */
+.card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: inherit;
+}
+button.card,
+a.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.btn.done {
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.btn.outline {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn.big {
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 16px;
+  width: 100%;
+}
+.btn.text {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  color: var(--accent);
+}
+.btn.danger {
+  color: var(--danger);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Choice pills (category, who's keen, dates) */
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pill[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pill.sm {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* Segmented control */
+.seg {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--sunk);
+}
+.seg button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--card);
+  font-weight: 600;
+}
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.field input,
+.field textarea,
+.field select {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-3);
+  background: var(--card);
+  font-size: 16px; /* 16px: iOS doesn't zoom in */
+  font-weight: 400;
+}
+.field textarea {
+  padding: 10px 14px;
+  min-height: 80px;
+  resize: vertical;
+}
+.field .hint {
+  font-weight: 400;
+  color: var(--muted);
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px dashed var(--line-3);
+  border-radius: 14px;
+}
+.error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
